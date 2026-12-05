@@ -1,71 +1,41 @@
-(function () {
-  const win = window
-  const doc = document.documentElement
+// Thomas Conort Personal Website - Main JavaScript
+// Handles animations and scroll reveal effects
 
-  doc.classList.remove('no-js')
-  doc.classList.add('js')
+(function() {
+    'use strict';
 
-  // Reveal animations
-  if (document.body.classList.contains('has-animations')) {
-    /* global ScrollReveal */
-    const sr = window.sr = ScrollReveal()
+    // Initialize ScrollReveal if loaded from CDN
+    if (typeof ScrollReveal !== 'undefined') {
+        ScrollReveal().reveal(
+            '.hero-copy',
+            { delay: 200, distance: '40px', origin: 'bottom', duration: 1000 }
+        ).reveal(
+            '.hero-figure',
+            { delay: 400, distance: '40px', origin: 'top', duration: 1000 }
+        ).reveal(
+            '.feature-link',
+            { delay: 200, interval: 150, distance: '30px', origin: 'bottom', duration: 800 }
+        );
+    }
 
-    sr.reveal('.feature, .pricing-table-inner', {
-      duration: 600,
-      distance: '20px',
-      easing: 'cubic-bezier(0.5, -0.01, 0, 1.005)',
-      origin: 'bottom',
-      interval: 100
-    })
+    // Handle smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
 
-    doc.classList.add('anime-ready')
-    /* global anime */
-    anime.timeline({
-      targets: '.hero-figure-box-05'
-    }).add({
-      duration: 400,
-      easing: 'easeInOutExpo',
-      scaleX: [0.05, 0.05],
-      scaleY: [0, 1],
-      perspective: '500px',
-      delay: anime.random(0, 400)
-    }).add({
-      duration: 400,
-      easing: 'easeInOutExpo',
-      scaleX: 1
-    }).add({
-      duration: 800,
-      rotateY: '-15deg',
-      rotateX: '8deg',
-      rotateZ: '-1deg'
-    })
+    // Add loaded class to body when page is fully loaded
+    window.addEventListener('load', function() {
+        document.body.classList.add('loaded');
+    });
 
-    anime.timeline({
-      targets: '.hero-figure-box-06, .hero-figure-box-07'
-    }).add({
-      duration: 400,
-      easing: 'easeInOutExpo',
-      scaleX: [0.05, 0.05],
-      scaleY: [0, 1],
-      perspective: '500px',
-      delay: anime.random(0, 400)
-    }).add({
-      duration: 400,
-      easing: 'easeInOutExpo',
-      scaleX: 1
-    }).add({
-      duration: 800,
-      rotateZ: '20deg'
-    })
-
-    anime({
-      targets: '.hero-figure-box-01, .hero-figure-box-02, .hero-figure-box-03, .hero-figure-box-04, .hero-figure-box-08, .hero-figure-box-09, .hero-figure-box-10',
-      duration: anime.random(600, 800),
-      delay: anime.random(600, 800),
-      rotate: [ anime.random(-360, 360), function (el) { return el.getAttribute('data-rotation') } ],
-      scale: [0.7, 1],
-      opacity: [0, 1],
-      easing: 'easeInOutExpo'
-    })
-  }
-}())
+    // Initialize any custom animations if needed
+})();
