@@ -1811,3 +1811,21 @@ main {
         margin-bottom: 0
     }
 }
+
+.is-loading .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.is-loading .fade-in-down {
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.is-loading .fade-in-up.fade-in-visible,
+.is-loading .fade-in-down.fade-in-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
