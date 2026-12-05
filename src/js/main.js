@@ -1,71 +1,72 @@
-(function () {
-  const win = window
-  const doc = document.documentElement
+/**
+ * Thomas Conort Personal Website - Main JavaScript
+ * Handles scroll animations, smooth scrolling, and basic interactions
+ */
 
-  doc.classList.remove('no-js')
-  doc.classList.add('js')
+(function() {
+    'use strict';
 
-  // Reveal animations
-  if (document.body.classList.contains('has-animations')) {
-    /* global ScrollReveal */
-    const sr = window.sr = ScrollReveal()
+    // Smooth scrolling for anchor links with fallback to native behavior
+    function setupSmoothScrolling() {
+        const links = document.querySelectorAll('a[href^="#"]');
+        if (links.length > 0) {
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        // Use CSS scroll-behavior for simple cases
+                        window.scrollTo({ 
+                            top: target.offsetTop - 80, 
+                            behavior: 'smooth' 
+                        });
+                    }
+                });
+            });
+        }
+    }
 
-    sr.reveal('.feature, .pricing-table-inner', {
-      duration: 600,
-      distance: '20px',
-      easing: 'cubic-bezier(0.5, -0.01, 0, 1.005)',
-      origin: 'bottom',
-      interval: 100
-    })
+    // Fade-in animations on load
+    function setupFadeIn() {
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+            
+            if (body.classList.contains('is-loading')) {
+                const heroCopy = document.querySelector('.hero-copy.fade-in-up');
+                const heroFigure = document.querySelector('.hero-figure.fade-in-down');
+                
+                // Reveal feature projects with stagger effect
+                const features = document.querySelectorAll('.feature.text-center.fade-in-up');
+                
+                if (heroCopy) {
+                    setTimeout(() => {
+                        body.classList.remove('is-loading');
+                        heroCopy.style.opacity = '1';
+                        heroCopy.style.transform = 'translateY(0)';
+                    }, 200);
+                    
+                    if (heroFigure) {
+                        setTimeout(() => {
+                            heroFigure.style.opacity = '1';
+                            heroFigure.style.transform = 'translateY(0)';
+                        }, 400);
+                    }
+                    
+                    // Staggered reveal for feature projects
+                    features.forEach((feature, index) => {
+                        setTimeout(() => {
+                            feature.style.opacity = '1';
+                            feature.style.transform = 'translateY(0)';
+                        }, 200 + (index * 150));
+                    });
+                }
+            }
+        });
+    }
 
-    doc.classList.add('anime-ready')
-    /* global anime */
-    anime.timeline({
-      targets: '.hero-figure-box-05'
-    }).add({
-      duration: 400,
-      easing: 'easeInOutExpo',
-      scaleX: [0.05, 0.05],
-      scaleY: [0, 1],
-      perspective: '500px',
-      delay: anime.random(0, 400)
-    }).add({
-      duration: 400,
-      easing: 'easeInOutExpo',
-      scaleX: 1
-    }).add({
-      duration: 800,
-      rotateY: '-15deg',
-      rotateX: '8deg',
-      rotateZ: '-1deg'
-    })
-
-    anime.timeline({
-      targets: '.hero-figure-box-06, .hero-figure-box-07'
-    }).add({
-      duration: 400,
-      easing: 'easeInOutExpo',
-      scaleX: [0.05, 0.05],
-      scaleY: [0, 1],
-      perspective: '500px',
-      delay: anime.random(0, 400)
-    }).add({
-      duration: 400,
-      easing: 'easeInOutExpo',
-      scaleX: 1
-    }).add({
-      duration: 800,
-      rotateZ: '20deg'
-    })
-
-    anime({
-      targets: '.hero-figure-box-01, .hero-figure-box-02, .hero-figure-box-03, .hero-figure-box-04, .hero-figure-box-08, .hero-figure-box-09, .hero-figure-box-10',
-      duration: anime.random(600, 800),
-      delay: anime.random(600, 800),
-      rotate: [ anime.random(-360, 360), function (el) { return el.getAttribute('data-rotation') } ],
-      scale: [0.7, 1],
-      opacity: [0, 1],
-      easing: 'easeInOutExpo'
-    })
-  }
-}())
+    setupSmoothScrolling();
+    setupFadeIn();
+})();

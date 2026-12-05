@@ -6,23 +6,31 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Personal website of Thomas Conort">
-    <meta name="keywords" content="Thomas Conort, website, portfolio">
+    <meta name="keywords" content="Thomas Conort, website, portfolio, embedded software engineer">
     <meta name="author" content="Thomas Conort">
     <title>Thomas Conort</title>
     <link rel="icon" type="image/x-icon" href="src/images/worker.ico">
     <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:400,600" rel="stylesheet">
     <link rel="stylesheet" href="src/css/style.css">
-    <script src="https://unpkg.com/animejs@3.0.1/lib/anime.min.js"></script>
-    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
 </head>
 
-<body id="top" class="is-boxed has-animations">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGGHW3P1BN">
+</script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-NGGHW3P1BN');
+</script>
+
+<body id="top" class="is-boxed is-loading">
     <div class="body-wrap">
         <main>
             <section class="hero">
                 <div class="container">
                     <div class="hero-inner">
-                        <div class="hero-copy">
+                        <div class="hero-copy fade-in-up">
                             <h1 class="hero-title mt-0">Thomas Conort - Embedded Software Engineer</h1>
                             <p class="hero-paragraph">Welcome to my website! This space is where I share my
                                 journey as an Embedded Software Engineer and showcase various programming projects.
@@ -33,7 +41,7 @@
                                     in touch</a>
                             </div>
                         </div>
-                        <div class="hero-figure anime-element">
+                        <div class="hero-figure fade-in-down">
                             <svg class="placeholder" width="528" height="396" viewBox="0 0 528 396">
                                 <rect width="528" height="396" style="fill:transparent;" />
                             </svg>
@@ -54,94 +62,75 @@
                 <div class="container">
                     <div class="features-inner section-inner has-bottom-divider">
                         <div class="features-wrap" id="my-projects">
+                            <!-- Boids Project -->
                             <a href="https://www.boids.conort.tech/" target="_blank" class="feature-link">
-                                <div class="feature text-center is-revealing">
+                                <div class="feature text-center fade-in-up">
                                     <div class="feature-inner">
                                         <div class="feature-icon">
                                             <img src="src/images/feature-icon-01.svg" alt="Feature 01">
                                         </div>
                                         <h4 class="feature-title mt-24">Boids</h4>
-                                        <p class="text-sm mb-0">Lorem ipsum dolor sit, amet consectetur adipisicing
-                                            elit.
-                                            Libero modi quos rem dolore dolorum fugiat, nam recusandae et magnam
-                                            necessitatibus quae nihil voluptatum quasi dolor, itaque nulla amet error
-                                            tempora?</p>
+                                        <p class="text-sm mb-0">An artificial life simulation using p5.js. Watch as boids flock together with emergent behavior, responding to mouse interaction and creating beautiful patterns of movement.</p>
                                     </div>
                                 </div>
                             </a>
+
+                            <!-- Game of Life Project -->
                             <a href="https://www.gol.conort.tech/" target="_blank" class="feature-link">
-                                <div class="feature text-center is-revealing">
+                                <div class="feature text-center fade-in-up">
                                     <div class="feature-inner">
                                         <div class="feature-icon">
                                             <img src="src/images/feature-icon-02.svg" alt="Feature 02">
                                         </div>
                                         <h4 class="feature-title mt-24">Game of Life</h4>
-                                        <p class="text-sm mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing
-                                            elit.
-                                            Hic, ipsum distinctio. Dolore assumenda fuga reprehenderit cum! Quam omnis
-                                            nam
-                                            mollitia necessitatibus deleniti tenetur, harum architecto? Eos quia nulla
-                                            ducimus soluta.</p>
+                                        <p class="text-sm mb-0">Conway's Game of Life cellular automaton implementation. An interactive documentation and simulation showcase demonstrating emergent complexity from simple rules.</p>
                                     </div>
                                 </div>
                             </a>
+
+                            <!-- Maze Project -->
                             <a href="https://www.maze.conort.tech/" target="_blank" class="feature-link">
-                                <div class="feature text-center is-revealing">
+                                <div class="feature text-center fade-in-up">
                                     <div class="feature-inner">
                                         <div class="feature-icon">
                                             <img src="src/images/feature-icon-03.svg" alt="Feature 03">
                                         </div>
                                         <h4 class="feature-title mt-24">Maze</h4>
-                                        <p class="text-sm mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing
-                                            elit.
-                                            Quos nulla, nihil totam ut veniam voluptates, architecto modi deserunt
-                                            repellat,
-                                            quaerat itaque recusandae obcaecati facere quibusdam corporis iure quae
-                                            ducimus
-                                            dolore!</p>
+                                        <p class="text-sm mb-0">A maze generation and solver built with p5.js. Use arrow keys to navigate through recursively generated mazes, featuring smooth player movement and path tracking.</p>
                                     </div>
                                 </div>
                             </a>
-                            <div class="feature text-center is-revealing">
+
+                            <!-- Personal Projects Section -->
+                            <div class="feature text-center fade-in-up">
                                 <div class="feature-inner">
                                     <div class="feature-icon">
                                         <img src="src/images/feature-icon-04.svg" alt="Feature 04">
                                     </div>
-                                    <h4 class="feature-title mt-24">Project 4</h4>
-                                    <p class="text-sm mb-0">Lorem ipsum dolor sit, amet consectetur adipisicing
-                                        elit.
-                                        Libero modi quos rem dolore dolorum fugiat, nam recusandae et magnam
-                                        necessitatibus quae nihil voluptatum quasi dolor, itaque nulla amet error
-                                        tempora?</p>
+                                    <h4 class="feature-title mt-24">Personal Projects</h4>
+                                    <p class="text-sm mb-0">Various projects and experiments showcasing diverse technical skills and creativity. Explore embedded systems, automation, hardware integration, and more.</p>
                                 </div>
                             </div>
-                            <div class="feature text-center is-revealing">
+
+                            <!-- Photos Project -->
+                            <div class="feature text-center fade-in-up">
                                 <div class="feature-inner">
                                     <div class="feature-icon">
                                         <img src="src/images/feature-icon-05.svg" alt="Feature 05">
                                     </div>
-                                    <h4 class="feature-title mt-24">Project 5</h4>
-                                    <p class="text-sm mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing
-                                        elit.
-                                        Hic, ipsum distinctio. Dolore assumenda fuga reprehenderit cum! Quam omnis
-                                        nam
-                                        mollitia necessitatibus deleniti tenetur, harum architecto? Eos quia nulla
-                                        ducimus soluta.</p>
+                                    <h4 class="feature-title mt-24">Photos</h4>
+                                    <p class="text-sm mb-0">An interactive photo gallery sharing memorable moments. View 24h of Le Mans 2k24 and other selected photos using the PublicAlbum viewer.</p>
                                 </div>
                             </div>
-                            <div class="feature text-center is-revealing">
+
+                            <!-- Terrain Project -->
+                            <div class="feature text-center fade-in-up">
                                 <div class="feature-inner">
                                     <div class="feature-icon">
                                         <img src="src/images/feature-icon-06.svg" alt="Feature 06">
                                     </div>
-                                    <h4 class="feature-title mt-24">Project 6</h4>
-                                    <p class="text-sm mb-0">Lorem ipsum dolor, sit amet consectetur adipisicing
-                                        elit.
-                                        Quos nulla, nihil totam ut veniam voluptates, architecto modi deserunt
-                                        repellat,
-                                        quaerat itaque recusandae obcaecati facere quibusdam corporis iure quae
-                                        ducimus
-                                        dolore!</p>
+                                    <h4 class="feature-title mt-24">Terrain</h4>
+                                    <p class="text-sm mb-0">3D terrain visualization powered by p5.js. Experience a procedural landscape generated with Perlin noise, complete with smooth flying animation and ambient audio.</p>
                                 </div>
                             </div>
                         </div>
@@ -181,7 +170,7 @@
         </div>
     </footer>
 
-    <script src="src/js/main.min.js"></script>
+    <script src="src/js/main.js"></script>
 </body>
 
 </html>
